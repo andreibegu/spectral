@@ -78,12 +78,12 @@ namespace sourcespec2ir
          *
          * E.g. for C a call with the following inputs
          * sig:  'hasVal(int *ptr, int val)'
-         * body: '_sep(_Perm(ptr, _write),
+         * body: '_sep(_Perm(ptr, _writePerm),
          *             *ptr == val)'
          * could be represented with the following function:
          * '
          * bool hasVal(int *ptr, int val) {
-         *      return _sep(_Perm(ptr, _write),
+         *      return _sep(_Perm(ptr, _writePerm),
          *             *ptr == val);
          * }
          * '
@@ -91,6 +91,15 @@ namespace sourcespec2ir
         virtual std::string getPredicateDefString(const std::string &name,
                                                   const std::string &args,
                                                   const std::string &body) = 0;
+
+        /**
+         * Return a string that is used as the body for constructing a wrapper 
+         * of an abstract predicate. 
+         * The content does not matter, but is must be a valid expression in
+         * the source language.
+         */
+        virtual std::string getAbstractPredicateBody(
+            const std::string &name, const std::string &args);
 
         /**
          * For a given SrcWrapperFunction, return the line- and column-offset
