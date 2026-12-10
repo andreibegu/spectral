@@ -39,7 +39,9 @@ namespace sourcespec2ir
             throw utils::PallasException("Failed to remove existing ir-file.");
 
         // Run compiler to generate the IR
-        std::string clangCall = "clang-17 -emit-llvm -S -g -O0 " + srcFilePath +
+        const char *compiler = std::getenv("SPECTRAL_CLANG");
+        std::string clangCall = std::string(compiler ? compiler : "clang-17") +
+                                " -emit-llvm -S -g -O0 " + srcFilePath +
                                 " -o " + irOutStr +
                                 " -Xclang -disable-O0-optnone" +
                                 " -I " + specLibPath + "/" + 

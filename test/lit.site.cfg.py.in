@@ -6,7 +6,15 @@ import os
 # Use source and bin repository from the CMake build.
 config.spec2ir_src_root = r'@CMAKE_SOURCE_DIR@'
 config.spec2ir_bin_root = r'@CMAKE_BINARY_DIR@'
+config.spectral_test_sysroot = r'@SPECTRAL_TEST_SYSROOT@'
 
+config.spectral_tools = {
+    'clang': r'@SPECTRAL_CLANG@',
+    'clang++': r'@SPECTRAL_CLANGXX@',
+    'FileCheck': r'@SPECTRAL_FILECHECK@',
+    'not': r'@SPECTRAL_NOT@',
+    'split-file': r'@SPECTRAL_SPLIT_FILE@',
+}
 
 lit_config.load_config(
         config, os.path.join(config.spec2ir_src_root, "test/lit.cfg.py"))

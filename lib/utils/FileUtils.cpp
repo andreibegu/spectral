@@ -33,9 +33,9 @@ namespace sourcespec2ir::utils
                 llvm::sys::path::remove_leading_dotslash(sProg.getFilename());
             const auto fDir = sProg.getDirectory();
             const auto fFullPath =
-                fDir + llvm::sys::path::get_separator() + fFile;
+                (fDir + llvm::sys::path::get_separator() + fFile).str();
             fPath = makeAbsPath(
-                llvm::sys::path::remove_leading_dotslash(fFullPath.str()).str());
+                llvm::sys::path::remove_leading_dotslash(fFullPath).str());
         }
 
         return fPath == specFilePath;

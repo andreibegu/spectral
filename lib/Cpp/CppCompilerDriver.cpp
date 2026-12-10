@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <fstream>
 #include <sstream>
 
@@ -40,7 +41,8 @@ namespace sourcespec2ir
 
         // Run compiler to generate the IR
         std::stringstream call;
-        call << " clang++-17 ";
+        const char *compiler = std::getenv("SPECTRAL_CLANGXX");
+        call << (compiler ? compiler : "clang++-17");
         call << " -emit-llvm -S ";
         call << " -g -O0 ";
         call << " -Xclang -disable-O0-optnone ";
